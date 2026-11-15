@@ -1,0 +1,195 @@
+ {% extends 'base.html' %}
+{% block title %}{{ course.title }}{% endblock %}
+
+{% block content %}
+<div class="course-detail-page">
+
+    <a href="{{ url_for('courses') }}" class="back-link">
+        ← Back to Course Library
+    </a>
+
+    <!-- Course introduction -->
+    <section class="course-detail-hero">
+        <div class="course-detail-top">
+            <span class="course-detail-category">{{ course.category }}</span>
+            <span class="course-detail-label">LEARNING SPACE</span>
+        </div>
+
+        <h1>{{ course.title }}</h1>
+        <p class="course-detail-description">
+            {{ course.description or 'Explore learning resources and improve your skills with this course.' }}
+        </p>
+
+        <div class="course-instructor">
+            <span class="instructor-icon">👨‍🏫</span>
+            <span>Instructor: <strong>{{ course.teacher_name }}</strong></span>
+        </div>
+
+        {% if current_role == 'student' and not enrolled %}
+            <form method="post" action="{{ url_for('enroll',course_id=course.id) }}" class="mt-4">
+                <button class="btn course-enroll-btn">Enroll in this course →</button>
+            </form>
+        {% elif enrolled %}
+            <div class="enrolled-label">✓ You're enrolled in this course</div>
+        {% endif %}
+    </section>
+
+    <!-- Learning content -->
+    <div class="course-content-heading">
+        <div>
+            <span class="course-section-eyebrow">YOUR LEARNING JOURNEY</span>
+            <h2>Course resources</h2>
+            <p>Everything you need to learn and practise.</p>
+        </div>
+    </div>
+
+    <div class="row g-4">
+
+        <!-- Learning materials -->
+        <div class="col-lg-6">
+            <section class="course-content-card">
+                <div class="content-card-heading">
+                    <div class="content-heading-icon materials-icon">📚</div>
+                    <div>
+                        <h4>Learning materials</h4>
+                        <p>Notes, videos and useful references</p>
+                    </div>
+                    <span class="content-count">{{ materials|length }}</span>
+                </div>
+
+                <div class="resource-list">
+                    {% for m in materials %}
+                        <div class="resource-item">
+                            <div class="resource-item-icon">📄</div>
+                            <div class="resource-item-info">
+                                <strong>{{ m.title }}</strong>
+                                <span>Learning resource</span>
+                            </div>
+                            <a href="{{ m.resource_url }}" target="_blank" rel="noopener noreferrer" class="resource-open-link">
+                                Open ↗
+                            </a>
+                        </div>
+                    {% else %}
+                        <div class="course-empty-state">
+                            <div>📖</div>
+                            <strong>No materials added yet</strong>
+                            <p>Learning resources will appear here when published.</p>
+                        </div>
+                    {% endfor %}
+                </div>
+            </section>
+        </div>
+
+        <!-- Assessments -->
+        <div class="col-lg-6">
+            <section class="course-content-card">
+                <div class="content-card-heading">
+                    <div class="content-heading-icon assessment-icon">✍️</div>
+                    <div>
+                        <h4>Assessments</h4>
+                        <p>Test your knowledge and skills</p>
+                    </div>
+                    <span class="content-count">{{ tests|length }}</span>
+                </div>
+
+                <div class="resource-list">
+                    {% for t in tests %}
+                        <div class="resource-item">
+                            <div class="resource-item-icon">📝</div>
+                            <div class="resource-item-info">
+                                <strong>{{ t.title }}</strong>
+                                <span>Topic: {{ t.topic }}</span>
+                            </div>
+                            {% if current_role == 'student' and enrolled %}
+                                <a href="{{ url_for('assessment',assessment_id=t.id) }}" class="resource-open-link">
+                                    Attempt →
+                                </a>
+                            {% endif %}
+                        </div>
+                    {% else %}
+                        <div class="course-empty-state">
+                            <div>🎯</div>
+                            <strong>No assessments available yet</strong>
+                            <p>Quiz questions will appear here when published.</p>
+                        </div>
+                    {% endfor %}
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Teacher controls -->
+    {% if current_role in ['teacher','admin'] and (current_role == 'admin' or course.teacher_id == session.get('user_id')) %}
+        <div class="teacher-tools-heading">
+            <span class="course-section-eyebrow">COURSE MANAGEMENT</span>
+            <h2>Teacher workspace</h2>
+            <p>Publish learning resources and create assessments for your students.</p>
+        </div>
+
+        <div class="row g-4">
+
+            <!-- Add material -->
+            <div class="col-lg-5">
+                <section class="teacher-form-card">
+                    <div class="teacher-form-icon">📎</div>
+                    <h4>Add learning material</h4>
+                    <p>Share notes, presentations, videos or reference links.</p>
+
+                    <form method="post" action="{{ url_for('add_material',course_id=course.id) }}">
+                        <label class="form-label">Resource title</label>
+                        <input class="form-control mb-3" name="title" placeholder="e.g. Python Programming Notes" required>
+
+                        <label class="form-label">Resource URL</label>
+                        <input class="form-control mb-3" type="url" name="resource_url" placeholder="https://..." required>
+
+                        <div class="resource-help-text">
+                            You can add a publicly accessible Google Drive, YouTube or website link.
+                        </div>
+
+                        <button class="btn teacher-submit-btn w-100">＋ Publish resource</button>
+                    </form>
+                </section>
+            </div>
+
+            <!-- Add assessment -->
+            <div class="col-lg-7">
+                <section class="teacher-form-card">
+                    <div class="teacher-form-icon">🧠</div>
+                    <h4>Create quiz question</h4>
+                    <p>Add a multiple-choice question to assess student understanding.</p>
+
+                    <form method="post" action="{{ url_for('add_assessment',course_id=course.id) }}">
+                        <label class="form-label">Assessment title</label>
+                        <input class="form-control mb-3" name="title" placeholder="e.g. Python Basics Quiz" required>
+
+                        <label class="form-label">Skill or topic</label>
+                        <input class="form-control mb-3" name="topic" placeholder="e.g. Python loops" required>
+
+                        <label class="form-label">Question</label>
+                        <textarea class="form-control mb-3" name="question" placeholder="Enter your question here..." rows="3" required></textarea>
+
+                        <label class="form-label">Answer options</label>
+                        <div class="row g-2">
+                            {% for letter in ['a','b','c','d'] %}
+                                <div class="col-md-6">
+                                    <input class="form-control" name="option_{{ letter }}" placeholder="Option {{ letter|upper }}" required>
+                                </div>
+                            {% endfor %}
+                        </div>
+
+                        <label class="form-label mt-3">Correct answer</label>
+                        <select class="form-select mb-3" name="correct_option">
+                            {% for letter in ['a','b','c','d'] %}
+                                <option value="{{ letter }}">Option {{ letter|upper }}</option>
+                            {% endfor %}
+                        </select>
+
+                        <button class="btn teacher-submit-btn w-100">＋ Add quiz question</button>
+                    </form>
+                </section>
+            </div>
+        </div>
+    {% endif %}
+
+</div>
+{% endblock %}

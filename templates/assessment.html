@@ -1,0 +1,4 @@
+{% extends 'base.html' %}{% block title %}Assessment{% endblock %}{% block content %}
+<div class="form-page"><div class="eyebrow">{{ item.course_title }} · {{ item.topic }}</div><h2 class="fw-bold mt-2">{{ item.title }}</h2><div class="card p-4 mt-3"><h5 class="mb-4">{{ item.question }}</h5>
+{% if previous %}<div class="alert alert-info mb-0">You have already attempted this question. Result: <strong>{{ 'Correct' if previous.is_correct else 'Incorrect' }}</strong>. Your attempt is recorded once.</div>
+{% else %}<form method="post">{% for letter in ['a','b','c','d'] %}<label class="option-row"><input type="radio" name="answer" value="{{ letter }}" required> <span>{{ item['option_' ~ letter] }}</span></label>{% endfor %}<button class="btn btn-primary mt-3">Submit answer</button></form>{% endif %}</div></div>{% endblock %}

@@ -1,0 +1,4 @@
+{% extends 'base.html' %}{% block title %}Admin Dashboard{% endblock %}{% block content %}
+<div class="eyebrow">PLATFORM OVERVIEW</div><h2 class="fw-bold mb-4">Admin dashboard</h2><div class="row g-3">
+{% for label,value in [('Registered users',stats.users),('Published courses',stats.courses),('Course enrollments',stats.enrollments)] %}<div class="col-md-4"><div class="stat-card"><span>{{ label }}</span><strong>{{ value }}</strong></div></div>{% endfor %}
+</div><p class="text-secondary mt-4">This initial admin view provides platform-wide summary metrics.</p>{% endblock %}

@@ -1,0 +1,161 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Create Course | Capacity Connect{% endblock %}
+
+{% block content %}
+
+<div class="container py-4">
+
+    <!-- Page Heading -->
+    <div class="mb-4">
+        <div class="courses-section-label">
+            TEACHER WORKSPACE
+        </div>
+
+        <h2 class="fw-bold mb-2">
+            Create a New Course
+        </h2>
+
+        <p class="text-secondary">
+            Share your knowledge and help students develop new skills.
+        </p>
+    </div>
+
+
+    <!-- Course Creation Form -->
+    <div class="row justify-content-center">
+
+        <div class="col-lg-9 col-xl-8">
+
+            <div class="card border-0 shadow-sm rounded-4">
+
+                <div class="card-body p-4 p-md-5">
+
+                    <div class="mb-4">
+                        <h4 class="fw-bold">
+                            📚 Course Information
+                        </h4>
+
+                        <p class="text-secondary small">
+                            Enter the details below to publish your course.
+                        </p>
+                    </div>
+
+
+                    <form method="POST" action="{{ url_for('create_course') }}">
+
+                        <!-- Course Title -->
+                        <div class="mb-4">
+
+                            <label for="title" class="form-label fw-semibold">
+                                Course Title *
+                            </label>
+
+                            <input
+                                type="text"
+                                class="form-control form-control-lg"
+                                id="title"
+                                name="title"
+                                placeholder="Example: Python Programming"
+                                maxlength="150"
+                                required
+                            >
+
+                        </div>
+
+
+                        <!-- Category -->
+                        <div class="mb-4">
+
+                            <label for="category" class="form-label fw-semibold">
+                                Course Category *
+                            </label>
+
+                            <select
+                                class="form-select form-select-lg"
+                                id="category"
+                                name="category"
+                                required
+                            >
+                                <option value="" disabled selected>
+                                    Select a category
+                                </option>
+
+                                <option value="Programming">Programming</option>
+                                <option value="Web Development">Web Development</option>
+                                <option value="Database">Database Management</option>
+                                <option value="Data Structures">Data Structures</option>
+                                <option value="Artificial Intelligence">Artificial Intelligence</option>
+                                <option value="Machine Learning">Machine Learning</option>
+                                <option value="Cyber Security">Cyber Security</option>
+                                <option value="General">General</option>
+
+                            </select>
+
+                        </div>
+
+
+                        <!-- Description -->
+                        <div class="mb-4">
+
+                            <label for="description" class="form-label fw-semibold">
+                                Course Description
+                            </label>
+
+                            <textarea
+                                class="form-control"
+                                id="description"
+                                name="description"
+                                rows="5"
+                                maxlength="2000"
+                                placeholder="Describe what students will learn in this course..."
+                            ></textarea>
+
+                            <div class="form-text">
+                                Write a short introduction to your course.
+                            </div>
+
+                        </div>
+
+
+                        <!-- Information -->
+                        <div class="alert alert-info rounded-3 small">
+                            <strong>Note:</strong>
+                            Once published, your course will appear in the
+                            Capacity Connect Course Library.
+                        </div>
+
+
+                        <!-- Buttons -->
+                        <div class="d-flex flex-wrap gap-3 mt-4">
+
+                            <button
+                                type="submit"
+                                class="btn btn-primary btn-lg px-4"
+                            >
+                                Publish Course →
+                            </button>
+
+                            <a
+                                href="{{ url_for('dashboard') }}"
+                                class="btn btn-outline-secondary btn-lg px-4"
+                            >
+                                Cancel
+                            </a>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

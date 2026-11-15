@@ -1,0 +1,4 @@
+{% extends 'base.html' %}{% block title %}Skill Analysis{% endblock %}{% block content %}
+<div class="eyebrow">PERSONALIZED LEARNING</div><h2 class="fw-bold">Your skill analysis</h2><p class="text-secondary mb-4">Recommendations are based on your submitted quiz attempts.</p>
+{% for item in analysis %}<div class="card p-3 mb-3"><div class="d-flex justify-content-between"><div><h5 class="fw-bold mb-1">{{ item.topic }}</h5><small class="text-secondary">{{ item.attempts }} attempt(s)</small></div><strong>{{ item.percentage }}%</strong></div><div class="progress my-3"><div class="progress-bar" style="width:{{ item.percentage }}%"></div></div><p class="mb-0 text-secondary">{{ item.advice }}</p></div>{% else %}<div class="empty-state">No assessment data yet. Enroll in a course and attempt its quizzes to generate your skill analysis.</div>{% endfor %}
+{% endblock %}

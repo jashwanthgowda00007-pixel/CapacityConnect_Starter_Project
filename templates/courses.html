@@ -1,0 +1,219 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Explore Courses | Capacity Connect{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid py-3">
+
+    <!-- ==================== PAGE HERO ==================== -->
+    <div class="courses-hero mb-5">
+        <div class="row align-items-center">
+
+            <div class="col-lg-8">
+                <div class="courses-eyebrow mb-3">
+                    YOUR LEARNING JOURNEY STARTS HERE
+                </div>
+
+                <h1 class="fw-bold mb-3">
+                    Explore Courses
+                </h1>
+
+                <p class="mb-0">
+                    Discover new subjects, develop practical skills and
+                    learn at your own pace with Capacity Connect.
+                </p>
+            </div>
+
+            <div class="col-lg-4 text-lg-end text-center mt-4 mt-lg-0">
+                <div class="courses-hero-icon">🚀</div>
+                <div class="fw-semibold mt-2">
+                    Discover. Learn. Achieve.
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- ==================== COURSE SECTION HEADING ==================== -->
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+
+        <div>
+            <div class="courses-section-label">
+                LEARNING LIBRARY
+            </div>
+
+            <h3 class="fw-bold mb-1">
+                Available Courses
+            </h3>
+
+            <p class="text-secondary mb-0">
+                Find the right course and take your next step.
+            </p>
+        </div>
+
+        <div class="courses-count mt-3 mt-md-0">
+            📚 {{ courses|length }} Courses Available
+        </div>
+
+    </div>
+
+
+    <!-- ==================== COURSE CARDS ==================== -->
+    <div class="row g-4">
+
+        {% for c in courses %}
+
+        <div class="col-md-6 col-xl-4">
+
+            <div class="card modern-course-card h-100">
+
+                <!-- Course Card Header -->
+                <div class="modern-course-cover">
+
+                    <div class="d-flex justify-content-between align-items-center">
+
+                        <span class="modern-category">
+                            {{ c.category }}
+                        </span>
+
+                        <span class="course-book-icon">
+                            📘
+                        </span>
+
+                    </div>
+
+                    <div class="course-cover-text">
+                        CAPACITY CONNECT
+                    </div>
+
+                </div>
+
+
+                <!-- Course Information -->
+                <div class="card-body p-4 d-flex flex-column">
+
+                    <h5 class="fw-bold mb-3">
+                        {{ c.title }}
+                    </h5>
+
+                    <p class="text-secondary course-description flex-grow-1">
+                        {{ c.description or 'Learning resources and practice to help you grow.' }}
+                    </p>
+
+
+                    <!-- Instructor and Learner Information -->
+                    <div class="course-information">
+
+                        <div class="d-flex align-items-center mb-2">
+
+                            <span class="course-info-icon">👨‍🏫</span>
+
+                            <span class="small text-secondary">
+                                Instructor:
+                                <strong class="text-dark">
+                                    {{ c.teacher_name }}
+                                </strong>
+                            </span>
+
+                        </div>
+
+                        <div class="d-flex align-items-center">
+
+                            <span class="course-info-icon">👥</span>
+
+                            <span class="small text-secondary">
+                                {{ c.learner_count }} learners enrolled
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Course Action -->
+                    <div class="mt-4">
+
+                        {% if c.id in enrolled_ids %}
+
+                            <a class="btn btn-primary w-100 course-action-btn"
+                               href="{{ url_for('course_detail', course_id=c.id) }}">
+                                Open Course →
+                            </a>
+
+                        {% else %}
+
+                            <a class="btn btn-outline-primary w-100 course-action-btn"
+                               href="{{ url_for('course_detail', course_id=c.id) }}">
+                                View Course Details →
+                            </a>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% else %}
+
+
+        <!-- ==================== EMPTY COURSE STATE ==================== -->
+        <div class="col-12">
+
+            <div class="empty-courses-state text-center">
+
+                <div class="empty-courses-icon">
+                    📚
+                </div>
+
+                <h4 class="fw-bold mt-3">
+                    No Courses Available Yet
+                </h4>
+
+                <p class="text-secondary mb-0">
+                    Our learning library is waiting for new courses.
+                    Please check back soon!
+                </p>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+
+    <!-- ==================== BOTTOM LEARNING BANNER ==================== -->
+    <div class="courses-bottom-banner mt-5">
+
+        <div class="d-flex align-items-center gap-3">
+
+            <div class="courses-bottom-icon">
+                💡
+            </div>
+
+            <div>
+                <h6 class="fw-bold mb-1">
+                    Keep Growing Your Skills
+                </h6>
+
+                <p class="text-secondary mb-0">
+                    Consistent learning and regular practice can help
+                    you turn knowledge into real-world skills.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

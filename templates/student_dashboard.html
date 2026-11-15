@@ -1,0 +1,278 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Student Dashboard | Capacity Connect{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid py-3 student-dashboard">
+
+    <!-- ==================== WELCOME SECTION ==================== -->
+    <div class="student-hero mb-4">
+        <div class="row align-items-center">
+
+            <div class="col-md-8">
+                <div class="small fw-semibold mb-2" style="letter-spacing: 2px;">
+                    STUDENT LEARNING SPACE
+                </div>
+
+                <h1 class="fw-bold mb-3">Welcome back!</h1>
+
+                <p class="mb-0 opacity-75">
+                    Keep learning, build new skills and track your progress
+                    with Capacity Connect.
+                </p>
+
+                <a href="{{ url_for('courses') }}"
+                   class="btn btn-light text-primary fw-semibold mt-4 px-4">
+                    Explore Courses →
+                </a>
+            </div>
+
+            <div class="col-md-4 text-md-end text-center mt-4 mt-md-0">
+                <div class="hero-icon">🎓</div>
+                <div class="fw-semibold mt-2">
+                    Learn. Practice. Grow.
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- ==================== DASHBOARD STATISTICS ==================== -->
+    <div class="row g-3 mb-5">
+
+        <!-- Enrolled Courses -->
+        <div class="col-md-4">
+            <div class="dashboard-stat">
+
+                <div class="d-flex justify-content-between align-items-center">
+
+                    <div>
+                        <p class="text-secondary mb-2">
+                            Enrolled Courses
+                        </p>
+
+                        <h2 class="fw-bold mb-0">
+                            {{ courses|length }}
+                        </h2>
+                    </div>
+
+                    <div class="stat-icon">📚</div>
+
+                </div>
+
+                <small class="text-secondary">
+                    Your learning journey
+                </small>
+
+            </div>
+        </div>
+
+
+        <!-- Assessments Attempted -->
+        <div class="col-md-4">
+            <div class="dashboard-stat">
+
+                <div class="d-flex justify-content-between align-items-center">
+
+                    <div>
+                        <p class="text-secondary mb-2">
+                            Assessments Attempted
+                        </p>
+
+                        <h2 class="fw-bold mb-0">
+                            {{ total }}
+                        </h2>
+                    </div>
+
+                    <div class="stat-icon">📝</div>
+
+                </div>
+
+                <small class="text-secondary">
+                    Keep practicing
+                </small>
+
+            </div>
+        </div>
+
+
+        <!-- Overall Accuracy -->
+        <div class="col-md-4">
+            <div class="dashboard-stat">
+
+                <div class="d-flex justify-content-between align-items-center">
+
+                    <div>
+                        <p class="text-secondary mb-2">
+                            Overall Accuracy
+                        </p>
+
+                        <h2 class="fw-bold mb-0">
+                            {{ score }}%
+                        </h2>
+                    </div>
+
+                    <div class="stat-icon">🎯</div>
+
+                </div>
+
+                <small class="text-secondary">
+                    Your assessment performance
+                </small>
+
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- ==================== MY COURSES HEADING ==================== -->
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
+
+        <div>
+            <div class="dashboard-label">
+                YOUR LEARNING
+            </div>
+
+            <h3 class="fw-bold mb-1">
+                My Courses
+            </h3>
+
+            <p class="text-secondary mb-0">
+                Continue learning from where you left off.
+            </p>
+        </div>
+
+        <a href="{{ url_for('courses') }}"
+           class="btn btn-outline-primary rounded-3 mt-3 mt-md-0">
+            View All Courses →
+        </a>
+
+    </div>
+
+
+    <!-- ==================== COURSE CARDS ==================== -->
+    <div class="row g-4 mt-1">
+
+        {% for c in courses %}
+
+        <div class="col-md-6 col-xl-4">
+
+            <div class="card dashboard-course h-100 overflow-hidden">
+
+                <!-- Course Cover -->
+                <div class="course-cover">
+
+                    <div class="d-flex justify-content-between align-items-center">
+
+                        <span class="badge bg-primary-subtle text-primary px-3 py-2">
+                            {{ c.category }}
+                        </span>
+
+                        <span class="fs-3">📘</span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Course Details -->
+                <div class="card-body p-4 d-flex flex-column">
+
+                    <h5 class="fw-bold mb-3">
+                        {{ c.title }}
+                    </h5>
+
+                    <p class="text-secondary small flex-grow-1">
+                        {{ c.description }}
+                    </p>
+
+                    <div class="d-flex justify-content-between align-items-center mt-3">
+
+                        <span class="small text-secondary">
+                            Enrolled course
+                        </span>
+
+                        <span class="small fw-semibold text-primary">
+                            Continue →
+                        </span>
+
+                    </div>
+
+                    <a href="{{ url_for('course_detail', course_id=c.id) }}"
+                       class="btn btn-primary w-100 rounded-3 mt-3">
+                        Continue Learning
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        {% else %}
+
+        <!-- Empty Course State -->
+        <div class="col-12">
+
+            <div class="card border-0 shadow-sm rounded-4 text-center p-5">
+
+                <div class="display-3 mb-3">
+                    📚
+                </div>
+
+                <h4 class="fw-bold">
+                    Your learning journey starts here!
+                </h4>
+
+                <p class="text-secondary">
+                    You haven't enrolled in any courses yet.
+                    Explore the course library to get started.
+                </p>
+
+                <div>
+                    <a href="{{ url_for('courses') }}"
+                       class="btn btn-primary px-4 rounded-3">
+                        Explore Courses
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+
+    <!-- ==================== LEARNING TIP ==================== -->
+    <div class="learning-tip mt-5 p-4">
+
+        <div class="d-flex align-items-center gap-3">
+
+            <div class="fs-2">
+                💡
+            </div>
+
+            <div>
+                <h6 class="fw-bold mb-1">
+                    Learning Tip
+                </h6>
+
+                <p class="text-secondary mb-0">
+                    Practice regularly and attempt assessments to understand
+                    your strengths and improve your skills.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
